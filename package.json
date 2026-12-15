@@ -1,0 +1,11 @@
+{
+  "name": "missionmischief-libraries",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-libraries.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
