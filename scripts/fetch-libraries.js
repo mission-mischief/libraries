@@ -14,7 +14,7 @@ area["ISO3166-1"="US"]->.usa;
 out center tags;
 `;
 
-async function fetchWithRetry(retries = 3, delayMs = 5000) {
+async function fetchWithRetry(retries = 3, delayMs = 30000) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const response = await fetch(OVERPASS_URL, {
@@ -44,6 +44,16 @@ async function fetchLibraries() {
       const lng = el.lon ?? el.center?.lon;
 
       if (!lat || !lng) return null;
+
+    // Skip non-public libraries (prisons, schools, private institutions)
+    if (tags['access'] && tags['access'] !== 'yes' && tags['access'] !== 'public') return null;
+    const operator = (tags['operator'] || '').toLowerCase();
+    if (/correctional|prison|jail|detention|penitentiary/.test(operator)) return null;
+    const name = (tags['name'] || '').toLowerCase();
+    if (/correctional|prison|jail|detention|penitentiary/.test(name)) return null;
+
+    // Skip entries missing city (not useful for location-based missions)
+    if (!tags['addr:city']) return null;
 
       const city = tags['addr:city'] || '';
       const state = tags['addr:state'] || '';
