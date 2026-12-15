@@ -15,7 +15,7 @@ No database. No API keys. No AWS. Just a JSON file on GitHub Pages.
 
 The game fetches this URL:
 ```
-https://github.com/mission-mischief/libraries/data/libraries.json
+https://mission-mischief.github.io/libraries/data/libraries.json
 ```
 
 It caches the result in localStorage with a timestamp.
@@ -258,7 +258,7 @@ After creating the repo on GitHub:
 4. Save
 
 The file will be live at:
-`https://missionmischief-libraries.github.io/data/libraries.json`
+`https://mission-mischief.github.io/libraries/data/libraries.json`
 
 Add a `_config.yml` at root to prevent Jekyll processing:
 ```yaml
@@ -302,7 +302,7 @@ Also add a `.nojekyll` file at root (empty file, just needs to exist).
 - [ ] Add `.github/workflows/refresh.yml`
 - [ ] Trigger manual workflow run to verify Action works
 - [ ] Confirm JSON is live at GitHub Pages URL
-- [ ] Test fetch from Mission Mischief: `fetch('https://missionmischief-libraries.github.io/data/libraries.json')`
+- [ ] Test fetch from Mission Mischief: `fetch('https://mission-mischief.github.io/libraries/data/libraries.json')`
 
 ---
 

@@ -10,7 +10,7 @@ Used by [Mission Mischief](https://github.com/mission-mischief) — a location-b
 
 Live URL:
 ```
-https://missionmischief-libraries.github.io/data/libraries.json
+https://mission-mischief.github.io/libraries/data/libraries.json
 ```
 
 Refreshed automatically every Monday via GitHub Actions.
@@ -18,7 +18,7 @@ Refreshed automatically every Monday via GitHub Actions.
 ## Usage
 
 ```js
-const res = await fetch('https://missionmischief-libraries.github.io/data/libraries.json');
+const res = await fetch('https://mission-mischief.github.io/libraries/data/libraries.json');
 const libraries = await res.json();
 ```
 
